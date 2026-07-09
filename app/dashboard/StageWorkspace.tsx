@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { LuaEditorCard } from '@/components/LuaEditorCard';
 import { ValidateResponsePanel } from '@/components/ValidateResponsePanel';
-import type { Stage } from '@/app/_data/courses/lua';
+import type { Stage } from '@/app/dashboard/lua';
 
 type StageWorkspaceProps = {
   stage: Stage;

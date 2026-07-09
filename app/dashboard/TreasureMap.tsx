@@ -2,12 +2,12 @@
 
 import { useMemo } from 'react';
 import Link from 'next/link';
-import type { Stage } from '@/app/_data/courses/lua';
+import type { Stage } from '@/app/dashboard/lua';
 
 export function TreasureMap({ stages, unlockedCount }: { stages: Stage[]; unlockedCount: number }) {
   const totalStages = stages.length;
 
-  const points = useMemo(() => {
+  const points: (Stage & { done: boolean })[] = useMemo(() => {
     return stages.map((stage) => ({
       ...stage,
       done: unlockedCount >= stage.id,
@@ -41,7 +41,7 @@ export function TreasureMap({ stages, unlockedCount }: { stages: Stage[]; unlock
         {/* Stage points */}
         <div className="relative z-10 flex justify-between">
           {points.map((p) => (
-            <Link href={`/learn/lua/${p.id}`} key={p.id} className="group relative flex flex-col items-center text-center">
+            <Link href={`/dashboard/${p.id}`} key={p.id} className="group relative flex flex-col items-center text-center">
               <div className="relative">
                 <div
                   className={[
